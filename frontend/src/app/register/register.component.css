@@ -1,0 +1,13 @@
+.split { display: grid; grid-template-columns: minmax(20rem, 5fr) 7fr; min-height: 100vh; }
+
+aside { padding: 4rem 3rem; background: var(--panel); }
+app-member-card { position: sticky; top: 4rem; }
+
+main { width: 100%; max-width: 38rem; padding: 4rem; }
+
+@media (max-width: 56rem) {
+  .split { grid-template-columns: 1fr; }
+  aside { padding: 1.5rem; }
+  app-member-card { position: static; min-height: 0; gap: 1rem; }
+  main { padding: 2rem 1.5rem 3rem; }
+}

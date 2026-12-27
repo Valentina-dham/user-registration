@@ -1,0 +1,63 @@
+:root {
+  --ink: #10272e;
+  --muted: #52676e;
+  --line: #8b9da3;
+  --panel: #0f4c5c;
+  --card: #f6c445;
+  --error: #b3261e;
+  --surface: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--surface);
+  font: 400 1rem/1.5 'Schibsted Grotesk Variable', sans-serif;
+}
+
+h1 { margin: 0 0 0.5rem; font-size: 2.25rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+a { color: var(--panel); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--card); outline-offset: 2px; }
+
+.lead { margin: 0 0 2rem; color: var(--muted); }
+
+.form { display: grid; gap: 1.25rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+
+.field { display: grid; gap: 0.35rem; }
+.field label { font-weight: 600; }
+.field .hint { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.field input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+}
+.field input:focus { border-color: var(--panel); outline: 2px solid var(--panel); outline-offset: 0; }
+.field input.ng-invalid.ng-touched { border-color: var(--error); }
+
+.button {
+  justify-self: start;
+  padding: 0.8rem 1.5rem;
+  color: #fff;
+  background: var(--panel);
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button:hover { background: #0a3642; }
+.button:disabled { opacity: 0.6; cursor: progress; }
+
+.notice { margin: 0 0 1.5rem; padding: 0.8rem 1rem; border-left: 4px solid var(--panel); background: #e6f0f2; }
+.notice.bad { border-color: var(--error); background: #fbeae9; }
+
+@media (max-width: 30rem) {
+  .pair { grid-template-columns: 1fr; gap: 1.25rem; }
+}

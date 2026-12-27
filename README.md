@@ -1,21 +1,33 @@
-# Portfolio
+# Account signup
 
-A one-page portfolio for Valentina Ramachandran.
+A registration and sign-in app. The Angular 19 screens talk to a Node server that stores accounts in Postgres on Cursor hosting. Locally it uses PGlite, so you do not need Neon or Render.
 
-## View it locally
+The Java 8 Spring Boot API remains in `backend/` for local Maven work. The live Cursor app does not run that JAR.
+
+## Run locally
 
 From this folder:
 
-```bash
-python3 -m http.server 8000
+```powershell
+npm install
+npm start
 ```
 
-Then open http://localhost:8000.
+Open http://localhost:3000.
 
-## What is on the page
+On this machine, accounts are stored in a local PGlite database (`.pglite/`). On Cursor hosting they are stored in the app's Postgres database.
 
-- Experience drawn from public professional profiles
-- Projects linked to the public GitHub repositories for the payment service, user registration app, and Eureka practice setup
-- Contact links for GitHub and LinkedIn
+## Java API (optional)
 
-The site is plain HTML, CSS, and JavaScript. There is no build step.
+```powershell
+$env:Path = "$HOME\apache-maven-3.9.11\bin;$env:Path"
+cd backend
+mvn test
+mvn spring-boot:run "-Dspring-boot.run.profiles=h2"
+```
+
+Then in another terminal, `cd frontend` and `npm start` for http://localhost:4200.
+
+## Portfolio
+
+The static portfolio is in `portfolio/`. Open `portfolio/index.html` in a browser.
