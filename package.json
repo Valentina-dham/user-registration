@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "npm ci --prefix frontend && npm run build --prefix frontend && node scripts/migrate.mjs",
-    "start": "node server.mjs",
+    "build": "npm ci --prefix frontend --include=dev && npm run build --prefix frontend && node scripts/sync-public.mjs && node scripts/migrate.mjs",
+    "start": "node scripts/ensure-ui.mjs && node server.mjs",
     "dev": "node server.mjs"
   },
   "engines": {

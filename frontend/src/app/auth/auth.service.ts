@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import { Observable, catchError, map, of, switchMap, tap } from 'rxjs';
+import { Observable, catchError, map, of, switchMap, tap, timeout } from 'rxjs';
 
 import { ApiError, RegisterRequest, User } from './auth.models';
 
@@ -14,8 +14,9 @@ export class AuthService {
   /** Also makes the server issue the XSRF-TOKEN cookie that later POSTs need. */
   loadCurrentUser(): Observable<User | null> {
     return this.http.get<User | null>('/api/auth/me').pipe(
+      timeout({ first: 4000 }),
       catchError(() => of(null)),
-      tap((user) => this.currentUser.set(user)),
+      tap((user) => this.currentUser.set(user ?? null)),
     );
   }
 

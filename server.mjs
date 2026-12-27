@@ -9,7 +9,7 @@ import { sql } from "./db.mjs";
 
 const app = express();
 const here = path.dirname(fileURLToPath(import.meta.url));
-const staticDir = path.join(here, "frontend", "dist", "frontend", "browser");
+const staticDir = path.join(here, "public");
 const sessionMs = 30 * 60 * 1000;
 const secureCookie = process.env.NODE_ENV === "production";
 
@@ -143,7 +143,7 @@ async function createSession(res, userId) {
 app.get("/api/auth/me", wrap(async (req, res) => {
   csrfCookie(res);
   const user = await userFromSession(req);
-  if (!user) return res.status(204).end();
+  if (!user) return res.status(200).json(null);
   return res.json(user);
 }));
 
@@ -204,12 +204,25 @@ app.post("/api/auth/logout", requireCsrf, wrap(async (req, res) => {
   return res.status(204).end();
 }));
 
-if (existsSync(staticDir)) {
-  app.use(express.static(staticDir));
-  app.get(["/", "/register", "/login", "/account"], (_req, res) => {
-    res.sendFile(path.join(staticDir, "index.html"));
-  });
-}
+app.get("/api/health", (_req, res) => {
+  res.json({ ok: true });
+});
+
+app.use(express.static(staticDir, { index: false }));
+
+app.get(/^\/(?!api\/).*/, (req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const index = path.join(staticDir, "index.html");
+  if (!existsSync(index)) {
+    return res
+      .status(503)
+      .type("html")
+      .send(
+        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Account signup</title></head><body style=\"font-family:sans-serif;padding:2rem\"><h1>Account signup</h1><p>The screens are still building. Refresh in a moment.</p></body></html>",
+      );
+  }
+  res.sendFile(index);
+});
 
 app.use((error, _req, res, _next) => {
   const message = error && error.message ? error.message : "Server error";

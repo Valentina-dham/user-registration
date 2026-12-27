@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXsrfConfiguration } from '@angular/common/http';
 import {
   ApplicationConfig,
   inject,
@@ -16,7 +16,12 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     // HttpClient copies the XSRF-TOKEN cookie into the X-XSRF-TOKEN header by default,
     // which is what Spring Security checks.
-    provideHttpClient(),
+    provideHttpClient(
+      withXsrfConfiguration({
+        cookieName: 'XSRF-TOKEN',
+        headerName: 'X-XSRF-TOKEN',
+      }),
+    ),
     // Restores the session after a page reload, before the route guards run.
     provideAppInitializer(() => inject(AuthService).loadCurrentUser()),
   ],

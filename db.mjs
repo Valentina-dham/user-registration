@@ -8,7 +8,12 @@ const cache = globalThis;
 
 export async function sql(text, params = []) {
   if (databaseUrl !== "") {
-    cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 });
+    cache.dbPool ??= new pg.Pool({
+      connectionString: databaseUrl,
+      max: 5,
+      connectionTimeoutMillis: 8000,
+      idleTimeoutMillis: 10000,
+    });
     return (await cache.dbPool.query(text, params)).rows;
   }
   const building =
