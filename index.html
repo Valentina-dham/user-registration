@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valentina Ramachandran · Senior Java Developer</title>
+  <meta name="description" content="Portfolio of Valentina Ramachandran, a senior Java developer building Spring Boot APIs, payment services, and Angular interfaces.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="mark" aria-hidden="true">VR</span>
+        <span>Valentina Ramachandran</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Senior Java developer · Halifax</p>
+          <h1>APIs and services that stay clear under real transaction load.</h1>
+          <p class="lede">
+            I design Java backends for banking, healthcare, and enterprise systems:
+            Spring Boot services, REST APIs, and the data and messaging around them.
+            I am also building Angular interfaces for the same applications.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#projects">See selected projects</a>
+            <a class="text-link" href="https://github.com/Valentina-dham">GitHub profile</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Current focus">
+          <p class="card-label">Current focus</p>
+          <ul>
+            <li>Java 8 and Java 17 services with Spring Boot</li>
+            <li>Payment flows, fraud checks, and Kafka events</li>
+            <li>Angular 19 screens for registration and account access</li>
+            <li>Session security, validation, and automated tests</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Experience</p>
+          <h2>Enterprise Java, from requirements through delivery.</h2>
+        </div>
+        <ol class="timeline">
+          <li>
+            <p class="when">Aug 2023 – Jun 2025</p>
+            <div>
+              <h3>Senior Consultant, Infosys</h3>
+              <p>
+                Built Spring Boot microservice APIs for Vanguard Collaboration Center.
+                The services scanned and validated documents before message attachments
+                were sent, and the work covered development, testing, integration, and
+                coordination with onsite teams.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Earlier roles</p>
+            <div>
+              <h3>Banking, healthcare, and enterprise platforms</h3>
+              <p>
+                Contributed Java services for AML customer due diligence, pricing,
+                data integration, and core contract systems, including work connected
+                to Citi and other enterprise clients.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Now</p>
+            <div>
+              <h3>Hands-on practice in payments and Angular</h3>
+              <p>
+                Building a payment service with Spring Boot, PostgreSQL, and Kafka,
+                and an Angular 19 registration app on a Java 8 Spring Boot API with
+                session-based sign-in.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Projects</p>
+          <h2>Work you can open and read.</h2>
+          <p class="section-copy">
+            These repositories are public. Each description follows the code that is
+            actually in the project.
+          </p>
+        </div>
+
+        <div class="project-list">
+          <article class="project">
+            <div class="project-index">01</div>
+            <div>
+              <h3>Payment service</h3>
+              <p>
+                A Spring Boot 3 payment API on Java 17. It issues and activates cards,
+                initiates payments and partial refunds, records transaction history,
+                and runs rule-based fraud checks for high amounts, rapid repeats, and
+                higher-risk merchant categories. Kafka carries payment events to a
+                notification consumer. PostgreSQL stores users, cards, transactions,
+                refunds, and fraud alerts. OpenAPI documents the endpoints, and a
+                Dockerfile packages the service.
+              </p>
+              <ul class="tags">
+                <li>Java 17</li>
+                <li>Spring Boot 3</li>
+                <li>Kafka</li>
+                <li>PostgreSQL</li>
+                <li>OpenAPI</li>
+              </ul>
+              <a class="text-link" href="https://github.com/Valentina-dham/PaymentServivce">View repository</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-index">02</div>
+            <div>
+              <h3>User registration</h3>
+              <p>
+                A registration and sign-in app split across a Java 8 Spring Boot 2.7
+                API and an Angular 19 frontend. The API registers users, returns the
+                signed-in account, and keeps login in a server session. Passwords are
+                hashed, validation runs on both the request and the form, and the
+                account page is limited to a signed-in user. Local development can use
+                H2, with PostgreSQL prepared for hosting.
+              </p>
+              <ul class="tags">
+                <li>Java 8</li>
+                <li>Spring Security</li>
+                <li>Angular 19</li>
+                <li>Reactive forms</li>
+              </ul>
+              <p class="project-links">
+                <a class="text-link" href="https://github.com/Valentina-dham/userRegistration">Backend repository</a>
+                <a class="text-link" href="https://github.com/Valentina-dham/user-registration-frontend">Frontend repository</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-index">03</div>
+            <div>
+              <h3>Service discovery practice</h3>
+              <p>
+                A small Spring Cloud setup with a Eureka server, a shopping client,
+                and a payment provider. The shopping service looks up the payment
+                service by its registered name and calls it through a load-balanced
+                request, which is the usual first step when services stop hard-coding
+                host addresses.
+              </p>
+              <ul class="tags">
+                <li>Spring Cloud</li>
+                <li>Eureka</li>
+                <li>REST</li>
+              </ul>
+              <a class="text-link" href="https://github.com/Valentina-dham/SpringEurekaServer">View repository</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Skills</p>
+          <h2>The stack behind the work.</h2>
+        </div>
+        <div class="skill-grid">
+          <article>
+            <h3>Backend</h3>
+            <p>Java, Java 8, Java 17, Spring Boot, Spring MVC, Spring Security, JPA, Hibernate, REST APIs, Kafka</p>
+          </article>
+          <article>
+            <h3>Data</h3>
+            <p>PostgreSQL, Oracle, SQL, PL/SQL, H2 for local runs, schema design for transactional records</p>
+          </article>
+          <article>
+            <h3>Frontend</h3>
+            <p>Angular 19, TypeScript, standalone components, signals, reactive forms, route guards</p>
+          </article>
+          <article>
+            <h3>Delivery</h3>
+            <p>JUnit, Maven, Git, Postman, Docker, OpenAPI, Swagger UI, Agile coordination with onsite teams</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Open to senior Java and Spring Boot roles.</h2>
+          <p class="section-copy">
+            The fastest way to see recent work is the GitHub profile. LinkedIn has
+            the current job search details.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a href="https://github.com/Valentina-dham">
+            <span>GitHub</span>
+            <strong>Valentina-dham</strong>
+          </a>
+          <a href="https://www.linkedin.com/in/valentinaramachandran">
+            <span>LinkedIn</span>
+            <strong>Valentina Ramachandran</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Valentina Ramachandran</p>
+      <p>Bachelor of Engineering, Information Technology, Mount Zion College of Engineering and Technology</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
